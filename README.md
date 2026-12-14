@@ -110,7 +110,7 @@ IntakeShield does **not** ship or embed Apache SpamAssassin, Rspamd, or their ru
 3. **IntakeShield scoring signal** (**Admin → IntakeShield → Settings → Spam Engine**), independent of the master switch:
 
    - **Off** (default) — ignore engine headers.
-   - **Gateway headers** — stamp matching inbound articles; scoring uses the `spam_engine` weight. Also understands Rspamd `X-Spamd-Result` / `X-Spam` and Microsoft SCL ≥ 5.
+   - **Gateway headers** — stamp matching inbound articles; scoring uses the `spam_engine` weight. Also understands Rspamd `X-Spamd-Result` / `X-Spam` and Microsoft SCL ≥ 5. Gateways that only stamp the Rspamd score (e.g. udag: `X-Spamd-Bar`, no `X-Spam` flag) count once `intake_shield_spam_engine_rspamd_min_score` is set.
    - **Gateway headers, then local daemon** — if those headers are missing, send `mail[:raw]` to local `spamd` (port 783) or the Rspamd scan worker (port 11333). Timeouts and connection errors are ignored (fail-open). Point the host at `127.0.0.1`. Install the daemon yourself.
 
 If a ticket already carries the configured spam tag (for example from the Postmaster Filter), `spam_engine` is **not** added on top of `spam_tag`. Follow-ups are never dropped by this feature. Whitelist matches and agents/admins are skipped. Apache-2.0 daemons stay separate processes (no combined work with this AGPL package). Do not bundle GPLv2-only classifiers into the package.
@@ -236,6 +236,7 @@ The master switch is the toggle in the Settings page header. Settings are groupe
 | `intake_shield_spam_engine_port` | `783` | Live-mode port (`783` spamd, `11333` Rspamd scan worker) |
 | `intake_shield_spam_engine_timeout` | `2` | Live-mode timeout in seconds; failures are ignored |
 | `intake_shield_spam_engine_password` | *(empty)* | Optional Rspamd password for live mode |
+| `intake_shield_spam_engine_rspamd_min_score` | `0` | Gateway Rspamd score that counts as spam without an `X-Spam` flag (`X-Spamd-Result` score, else `+` count of `X-Spamd-Bar`); `0` = off. Set it above the highest score of your legitimate mail |
 | `intake_shield_drop_blacklisted_mail` | `off` | Inbound drop: `off`, `all`, or `new_only` (independent of the master switch). Original mail follows the channel keep-on-server option. |
 | `intake_shield_signup_captcha` | `false` | Require a CAPTCHA on classic sign-up and password-reset requests (independent of the master switch). Always self-hosted ALTCHA. |
 
@@ -372,7 +373,7 @@ IntakeShield liefert Apache SpamAssassin, Rspamd und deren Regelwerke **nicht** 
 3. **IntakeShield-Scoring-Signal** (**Admin → IntakeShield → Einstellungen → Spam-Engine**), unabhängig vom Hauptschalter:
 
    - **Aus** (Standard) — Engine-Header ignorieren.
-   - **Gateway-Header** — passende eingehende Artikel stempeln; Scoring nutzt das Gewicht `spam_engine`. Versteht auch Rspamd `X-Spamd-Result` / `X-Spam` und Microsoft SCL ≥ 5.
+   - **Gateway-Header** — passende eingehende Artikel stempeln; Scoring nutzt das Gewicht `spam_engine`. Versteht auch Rspamd `X-Spamd-Result` / `X-Spam` und Microsoft SCL ≥ 5. Gateways, die nur den Rspamd-Score stempeln (z. B. udag: `X-Spamd-Bar`, kein `X-Spam`), zählen, sobald `intake_shield_spam_engine_rspamd_min_score` gesetzt ist.
    - **Gateway-Header, danach lokaler Daemon** — fehlen diese Header, wird `mail[:raw]` an lokales `spamd` (Port 783) oder den Rspamd-Scan-Worker (Port 11333) geschickt. Timeouts und Verbindungsfehler werden ignoriert (fail-open). Host auf `127.0.0.1` setzen. Den Daemon selbst installieren.
 
 Trägt ein Ticket bereits das konfigurierte Spam-Tag (z. B. durch den Postmaster-Filter), wird `spam_engine` **nicht** zusätzlich zu `spam_tag` gezählt. Follow-ups werden durch dieses Feature nie verworfen. Whitelist-Treffer sowie Agents/Admins werden übersprungen. Apache-2.0-Daemons bleiben getrennte Prozesse (kein kombiniertes Werk mit diesem AGPL-Paket). GPLv2-only-Klassifizierer nicht ins Paket bundlen.
@@ -499,6 +500,7 @@ Der Hauptschalter sitzt in der Überschrift der Einstellungsseite. Die Optionen 
 | `intake_shield_spam_engine_port` | `783` | Port im Live-Modus (`783` spamd, `11333` Rspamd-Scan-Worker) |
 | `intake_shield_spam_engine_timeout` | `2` | Timeout im Live-Modus in Sekunden; Fehler werden ignoriert |
 | `intake_shield_spam_engine_password` | *(leer)* | Optionales Rspamd-Passwort für den Live-Modus |
+| `intake_shield_spam_engine_rspamd_min_score` | `0` | Rspamd-Score des Gateways, ab dem eine Mail auch ohne `X-Spam` als Spam zählt (Score aus `X-Spamd-Result`, sonst Anzahl `+` in `X-Spamd-Bar`); `0` = aus. Über den höchsten Score Ihrer legitimen Mails setzen |
 | `intake_shield_drop_blacklisted_mail` | `off` | Eingehende Mails verwerfen: `off`, `all` oder `new_only` (unabhängig vom Hauptschalter). Die Originalmail folgt der Kanal-Option „Nachrichten auf dem Server belassen“. |
 | `intake_shield_signup_captcha` | `false` | Captcha auf klassischer Registrierung und Passwort-Reset-Anfrage (unabhängig vom Hauptschalter). Immer selbst gehostetes ALTCHA. |
 

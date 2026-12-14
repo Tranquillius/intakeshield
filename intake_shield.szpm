@@ -1,6 +1,6 @@
 {
   "name": "IntakeShield",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "vendor": "IntakeShield",
   "license": "GNU Affero General Public License v3.0 (AGPL-3.0)",
   "url": "https://github.com/Tranquillius/intakeshield",
@@ -104,6 +104,11 @@
       "version": "0.10.1",
       "date": "2026-11-18 00:00:00 UTC",
       "log": "Fix package precompile crash in the setting-types generator: role picker settings are now backend-only."
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-12-14 00:00:00 UTC",
+      "log": "Optional Rspamd minimum score: count gateway Rspamd scores (X-Spamd-Result, X-Spamd-Bar) as spam without an X-Spam flag."
     }
   ],
   "description": [
@@ -475,6 +480,10 @@
     },
     {
       "location": "db/addon/intake_shield/20261118000001_role_settings_backend_only.rb",
+      "permission": 644
+    },
+    {
+      "location": "db/addon/intake_shield/20261214000000_add_rspamd_min_score.rb",
       "permission": 644
     },
     {

@@ -42,13 +42,36 @@ class IntakeShield::SpamEngine::Headers
     def rspamd_verdict(mail)
       flag = header(mail, 'x-spam')
       result = header(mail, 'x-spamd-result')
-      return if !yes?(flag) && !(result.present? && result.match?(%r{:\s*True\b}i))
+      score = score_from_rspamd(result)
+      score = score_from_rspamd_bar(header(mail, 'x-spamd-bar')) if score.nil?
+
+      flagged = yes?(flag) || (result.present? && result.match?(%r{:\s*True\b}i))
+      return if !flagged && !rspamd_min_score_reached?(score)
 
       IntakeShield::SpamEngine::Verdict.new(
         engine: 'rspamd',
         source: 'headers',
-        score:  score_from_rspamd(result),
+        score:  score,
       )
+    end
+
+    # Some gateways (e.g. udag) only stamp the Rspamd score and never set an
+    # X-Spam flag; an optional admin threshold turns that score into a verdict.
+    def rspamd_min_score_reached?(score)
+      min = IntakeShield::SpamEngine.rspamd_min_score
+      min.positive? && !score.nil? && score >= min
+    end
+
+    # X-Spamd-Bar carries one '+' per point of a positive score ('/' is
+    # neutral, '-' signs are negative), so it is a coarse score fallback.
+    def score_from_rspamd_bar(bar)
+      value = bar.to_s.strip
+      return if value.empty?
+      return 0.0 if value == '/'
+      return value.length.to_f if value.match?(%r{\A\++\z})
+      return -value.length.to_f if value.match?(%r{\A-+\z})
+
+      nil
     end
 
     def microsoft_scl_verdict(mail)

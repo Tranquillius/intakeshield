@@ -683,6 +683,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
       state:       '',
       frontend:    true
     )
+    create_rspamd_min_score_setting
     Setting.create_if_not_exists(
       title:       __('Defines postmaster filter.'),
       name:        '5405_postmaster_filter_intake_shield_spam_engine',
@@ -691,6 +692,33 @@ class CreateBase < ActiveRecord::Migration[7.0]
       options:     {},
       state:       'Channel::Filter::IntakeShieldSpamEngine',
       frontend:    false
+    )
+  end
+
+  # Gateways such as udag run Rspamd but only stamp X-Spamd-Bar / X-Spamd-Result
+  # without an X-Spam: Yes flag. 0 keeps the score-based check off.
+  def self.create_rspamd_min_score_setting
+    Setting.create_if_not_exists(
+      title:       __('Rspamd minimum score'),
+      name:        'intake_shield_spam_engine_rspamd_min_score',
+      area:        'IntakeShield::SpamEngine',
+      description: __('Counts inbound mail as spam when the gateway Rspamd score reaches this value, even without an X-Spam: Yes flag. Uses the score in X-Spamd-Result, otherwise the number of + signs in X-Spamd-Bar. 0 disables the check. Pick a value above the highest score of your legitimate mail.'),
+      options:     {
+        form: [
+          {
+            display: '',
+            null:    false,
+            name:    'intake_shield_spam_engine_rspamd_min_score',
+            tag:     'input',
+          },
+        ],
+      },
+      preferences: {
+        prio:       1960,
+        permission: ['admin.intake_shield'],
+      },
+      state:       0,
+      frontend:    true
     )
   end
 

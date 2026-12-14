@@ -8,6 +8,12 @@ Only tagged GitHub releases are top-level headings. Package versions that were n
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-14
+
+### Added
+
+- **Rspamd minimum score**: new setting `intake_shield_spam_engine_rspamd_min_score` (Settings → Spam engine, default `0` = off). Gateways such as udag run Rspamd but only stamp `X-Spamd-Bar` / `X-Spamd-Result` without an `X-Spam: Yes` flag, so the `spam_engine` signal never fired for them. When the score (from `X-Spamd-Result`, otherwise the `+` count of `X-Spamd-Bar`) reaches the threshold, the article is stamped as spam.
+
 ## [0.10.1] - 2026-11-18
 
 ### Fixed
@@ -87,7 +93,8 @@ This GitHub release also includes earlier package versions that were not tagged 
 - **0.3.5** — Maximum account age setting, whitelist role removal, and hourly user cleanup scan.
 - **0.1.0** — Initial version.
 
-[Unreleased]: https://github.com/Tranquillius/intakeshield/compare/v0.10.1...HEAD
+[Unreleased]: https://github.com/Tranquillius/intakeshield/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/Tranquillius/intakeshield/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/Tranquillius/intakeshield/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/Tranquillius/intakeshield/compare/v0.9.1...v0.10.0
 [0.9.1]: https://github.com/Tranquillius/intakeshield/compare/v0.9.0...v0.9.1

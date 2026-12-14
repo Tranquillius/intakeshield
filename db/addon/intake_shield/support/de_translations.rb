@@ -168,6 +168,8 @@ module IntakeShieldDeTranslations
     'Spam engine port'                                                                                             => 'Spam-Engine-Port',
     'Spam engine timeout (seconds)'                                                                                => 'Spam-Engine-Timeout (Sekunden)',
     'Spam engine password'                                                                                         => 'Spam-Engine-Passwort',
+    'Rspamd minimum score'                                                                                         => 'Rspamd-Mindestscore',
+    'Counts inbound mail as spam when the gateway Rspamd score reaches this value, even without an X-Spam: Yes flag. Uses the score in X-Spamd-Result, otherwise the number of + signs in X-Spamd-Bar. 0 disables the check. Pick a value above the highest score of your legitimate mail.' => 'Wertet eingehende Mails als Spam, wenn der Rspamd-Score des Gateways diesen Wert erreicht, auch ohne X-Spam: Yes. Verwendet den Score aus X-Spamd-Result, sonst die Anzahl der +-Zeichen in X-Spamd-Bar. 0 schaltet die Prüfung ab. Wählen Sie einen Wert über dem höchsten Score Ihrer legitimen Mails.',
     'Score Threshold'                                                                                              => 'Score-Schwelle',
     'Minimum spam score that triggers a deletion (only used when scoring is enabled).'                             => 'Mindest-Spam-Score, der eine Löschung auslöst (nur bei aktiviertem Scoring).',
     'Score Weights'                                                                                                => 'Score-Gewichte',

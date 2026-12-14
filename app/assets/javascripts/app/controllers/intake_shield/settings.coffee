@@ -34,6 +34,7 @@ IntakeShieldSettingsSections =
     'intake_shield_spam_engine_port'
     'intake_shield_spam_engine_timeout'
     'intake_shield_spam_engine_password'
+    'intake_shield_spam_engine_rspamd_min_score'
   ]
 
 class App.ControllerIntakeShieldSettingsPane extends App.Controller

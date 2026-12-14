@@ -57,6 +57,15 @@ class IntakeShield::SpamEngine
       Setting.get('intake_shield_spam_engine_password').to_s
     end
 
+    # Gateway Rspamd score that counts as spam without an X-Spam flag.
+    # 0 (default) or an unparsable value disables the check.
+    def rspamd_min_score
+      value = Float(Setting.get('intake_shield_spam_engine_rspamd_min_score').to_s.strip)
+      value.positive? ? value : 0.0
+    rescue ArgumentError, TypeError
+      0.0
+    end
+
     # Header scan first; live daemon only when mode is live and no gateway
     # verdict is present. Fail-open: errors return nil.
     def evaluate(mail)

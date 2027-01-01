@@ -8,6 +8,16 @@ Only tagged GitHub releases are top-level headings. Package versions that were n
 
 ## [Unreleased]
 
+## [0.11.1] - 2027-01-01
+
+### Security
+
+- **Settings no longer sent to visitors**: all IntakeShield settings except the signup CAPTCHA switch were frontend settings, which Zammad sends to every client, including visitors who are not signed in. This exposed the optional spam-engine password, the scoring weights and threshold, and the spam tag. They are now backend-only; a migration updates existing installs. If you had set a spam-engine password, change it.
+
+### Fixed
+
+- Remove a translation migration that never ran because it shared its version with another one; the new migration applies the translations. `bin/build` now rejects duplicate migration versions and class names that do not match the file name.
+
 ## [0.11.0] - 2026-12-14
 
 ### Added
@@ -93,7 +103,8 @@ This GitHub release also includes earlier package versions that were not tagged 
 - **0.3.5** — Maximum account age setting, whitelist role removal, and hourly user cleanup scan.
 - **0.1.0** — Initial version.
 
-[Unreleased]: https://github.com/Tranquillius/intakeshield/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/Tranquillius/intakeshield/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/Tranquillius/intakeshield/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/Tranquillius/intakeshield/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/Tranquillius/intakeshield/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/Tranquillius/intakeshield/compare/v0.9.1...v0.10.0

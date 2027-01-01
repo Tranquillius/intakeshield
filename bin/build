@@ -34,7 +34,25 @@ def collect_files
   files.map { |path| path.sub("#{ROOT}/", '') }.sort
 end
 
+# Zammad records package migrations by version only and derives the class name
+# from the file name. Both mistakes are silent or fatal during post_install.
+def migration_errors(files)
+  migrations = files.grep(%r{\Adb/addon/#{PACKAGE_NAME}/[^/]+\.rb\z})
+  errors = migrations.group_by { |path| File.basename(path)[/\A[^_]+/] }.select { |_, group| group.size > 1 }.map do |version, group|
+    "Duplicate migration version #{version}: #{group.map { |path| File.basename(path) }.join(', ')}"
+  end
+  migrations.each do |path|
+    class_name = File.basename(path, '.rb').sub(/\A[^_]+_/, '').split('_').map { |part| part[0].upcase + part[1..] }.join
+    source = File.read(File.join(ROOT, path), encoding: 'UTF-8')
+    errors << "#{path}: class #{class_name} not found" if !source.match?(/^class #{class_name}\b/)
+  end
+  errors
+end
+
 abort("Manifest not found: #{SZPM}") if !File.exist?(SZPM)
+
+errors = migration_errors(collect_files)
+abort(errors.join("\n")) if errors.any?
 
 manifest = JSON.parse(File.read(SZPM))
 manifest['files'] = collect_files.map do |location|

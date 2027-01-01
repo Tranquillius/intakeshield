@@ -120,7 +120,7 @@ class EnsureUpgradeFrom021 < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       0,
-      frontend:    true
+      frontend:    false
     )
   end
 

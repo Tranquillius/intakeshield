@@ -119,7 +119,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         sub:        [],
       },
       state:       false,
-      frontend:    true
+      frontend:    false
     )
     customer_role_id = Role.find_by(name: 'Customer')&.id
 
@@ -189,7 +189,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       14,
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Maximum Account Age (days)'),
@@ -211,7 +211,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       0,
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Maximum Ticket Count'),
@@ -233,7 +233,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       2,
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Deletion Delay (hours)'),
@@ -255,7 +255,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       72,
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Scoring Enabled'),
@@ -281,7 +281,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       false,
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Spam Tag'),
@@ -303,7 +303,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       '',
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Score Threshold'),
@@ -325,7 +325,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       100,
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Score Weights'),
@@ -360,7 +360,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
           'spam_engine'              => 50,
         }
       ),
-      frontend:    true
+      frontend:    false
     )
     create_signup_captcha_settings
     create_drop_blacklisted_mail_settings
@@ -403,7 +403,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       [],
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Suspicious script share (%)'),
@@ -425,7 +425,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       30,
-      frontend:    true
+      frontend:    false
     )
   end
 
@@ -454,7 +454,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       false,
-      frontend:    true
+      frontend:    false
     )
   end
 
@@ -519,7 +519,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       'off',
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Defines postmaster filter.'),
@@ -567,7 +567,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       'off',
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Spam engine backend'),
@@ -593,7 +593,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       'spamassassin',
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Spam engine host'),
@@ -615,7 +615,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       '127.0.0.1',
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Spam engine port'),
@@ -637,7 +637,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       783,
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Spam engine timeout (seconds)'),
@@ -659,7 +659,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       2,
-      frontend:    true
+      frontend:    false
     )
     Setting.create_if_not_exists(
       title:       __('Spam engine password'),
@@ -681,7 +681,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       '',
-      frontend:    true
+      frontend:    false
     )
     create_rspamd_min_score_setting
     Setting.create_if_not_exists(
@@ -718,7 +718,7 @@ class CreateBase < ActiveRecord::Migration[7.0]
         permission: ['admin.intake_shield'],
       },
       state:       0,
-      frontend:    true
+      frontend:    false
     )
   end
 

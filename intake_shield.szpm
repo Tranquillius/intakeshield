@@ -1,6 +1,6 @@
 {
   "name": "IntakeShield",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "vendor": "IntakeShield",
   "license": "GNU Affero General Public License v3.0 (AGPL-3.0)",
   "url": "https://github.com/Tranquillius/intakeshield",
@@ -109,6 +109,11 @@
       "version": "0.11.0",
       "date": "2026-12-14 00:00:00 UTC",
       "log": "Optional Rspamd minimum score: count gateway Rspamd scores (X-Spamd-Result, X-Spamd-Bar) as spam without an X-Spam flag."
+    },
+    {
+      "version": "0.11.1",
+      "date": "2027-01-01 00:00:00 UTC",
+      "log": "Security: keep all settings except the signup captcha switch on the server instead of sending them to every client. Remove a migration that never ran because of a duplicate version."
     }
   ],
   "description": [
@@ -447,10 +452,6 @@
       "permission": 644
     },
     {
-      "location": "db/addon/intake_shield/20260807000059_sync_captcha_solver_translations.rb",
-      "permission": 644
-    },
-    {
       "location": "db/addon/intake_shield/20260815000000_add_drop_blacklisted_mail.rb",
       "permission": 644
     },
@@ -484,6 +485,10 @@
     },
     {
       "location": "db/addon/intake_shield/20261214000000_add_rspamd_min_score.rb",
+      "permission": 644
+    },
+    {
+      "location": "db/addon/intake_shield/20270101000000_intake_shield_settings_backend_only.rb",
       "permission": 644
     },
     {
